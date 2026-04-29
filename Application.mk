@@ -16,6 +16,8 @@
 APP_OPTIM := release
 APP_PLATFORM := android-29
 APP_ABI := armeabi-v7a arm64-v8a x86 x86_64
-APP_CFLAGS := -O3
+APP_CFLAGS := -O3 -fPIC -fstack-protector-strong -D_FORTIFY_SOURCE=2
+APP_LDFLAGS := -Wl,-z,relro -Wl,-z,now
 APP_SUPPORT_FLEXIBLE_PAGE_SIZES := true
+APP_PIE := true
 NDK_TOOLCHAIN_VERSION := clang
